@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pasha Mahdavikia Nasution | CV & Portfolio</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME (LIGHT / DARK MODE)
+       System font stack for instant load & zero external dependencies.
+       ========================================================================== */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      /* Light Theme */
+      --bg-body: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f1f5f9;
+      --bg-nav: rgba(248, 250, 252, 0.88);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-hover: #cbd5e1;
+
+      /* Electric Blue Accent */
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent-border: rgba(37, 99, 235, 0.25);
+      --accent-text: #1d4ed8;
+
+      /* Shadows */
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.14);
+
+      /* Layout & Motion */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 9999px;
+      --container-max: 1040px;
+      --nav-height: 64px;
+      --transition: 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #090e1a;
+      --bg-surface: #111827;
+      --bg-surface-alt: #1e293b;
+      --bg-nav: rgba(9, 14, 26, 0.88);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+      --border-hover: #334155;
+
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(59, 130, 246, 0.35);
+      --accent-text: #60a5fa;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 16px);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      transition: background-color var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ==========================================================================
+       3. STICKY NAVIGATION
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .nav-links a {
+      padding: 0.42rem 0.78rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface-alt);
+    }
+
+    .nav-links a.active {
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 1.25rem 1.25rem;
+      gap: 0.35rem;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .mobile-nav a.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       4. BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 102, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+
+    /* ==========================================================================
+       5. HERO / PROFILE
+       ========================================================================== */
+    .hero {
+      padding: 3.5rem 0 2.75rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.1rem;
+    }
+
+    .status-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-role {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 610px;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem 1.35rem;
+      margin-bottom: 1.65rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-meta-item a:hover {
+      color: var(--accent-text);
+      text-decoration: underline;
+    }
+
+    .hero-meta-item svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    /* Quick Summary Card */
+    .summary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .summary-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.05rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 1.05rem;
+    }
+
+    .avatar-monogram {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0066ff, #0ea5e9);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+      box-shadow: 0 8px 18px rgba(0, 102, 255, 0.25);
+    }
+
+    .summary-header h2 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .summary-header p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+    }
+
+    .stat-box {
+      background: var(--bg-surface-alt);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* ==========================================================================
+       6. SECTION HEADERS
+       ========================================================================== */
+    .section {
+      padding: 3.1rem 0;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-text);
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 3vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .section-desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-top: 0.35rem;
+      max-width: 650px;
+    }
+
+    .subsection-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 1.75rem 0 1rem;
+    }
+
+    .subsection-heading:first-of-type {
+      margin-top: 0;
+    }
+
+    .subsection-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    /* ==========================================================================
+       7. EDUCATION
+       ========================================================================== */
+    .edu-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .edu-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .edu-school {
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .edu-degree {
+      font-size: 0.94rem;
+      color: var(--accent-text);
+      font-weight: 600;
+      margin-top: 0.15rem;
+    }
+
+    .edu-period {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .course-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.6rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.32rem 0.72rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    /* ==========================================================================
+       8. SKILLS GRID
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .skill-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+    }
+
+    .skill-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .skill-icon svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    .skill-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .skill-list li {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .skill-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.56rem;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ==========================================================================
+       9. ORGANIZATIONAL & COMMITTEE TIMELINES
+       ========================================================================== */
+    .timeline {
+      position: relative;
+      padding-left: 1.45rem;
+      border-left: 2px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.4rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .timeline-item:hover {
+      border-color: var(--accent-border);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.86rem;
+      top: 1.45rem;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg-body);
+    }
+
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .timeline-role {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .timeline-org {
+      font-size: 0.9rem;
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: var(--bg-surface-alt);
+      padding: 0.24rem 0.65rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .timeline-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+
+    .timeline-bullets li {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .timeline-bullets li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .timeline-desc {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    /* Filter Bar (Committees) */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .filter-btn {
+      padding: 0.44rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 102, 255, 0.22);
+    }
+
+    .timeline-item.hidden {
+      display: none;
+    }
+
+    /* ==========================================================================
+       10. PUBLISHED WRITING PORTFOLIO CARDS
+       ========================================================================== */
+    .writings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .writing-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .writing-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .writing-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.7rem;
+    }
+
+    .writing-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .writing-platform {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .writing-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 0.5rem;
+    }
+
+    .writing-excerpt {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .writing-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.8rem;
+      border-top: 1px dashed var(--border-color);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+
+    /* ==========================================================================
+       11. FOOTER
+       ========================================================================== */
+    .footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--accent-text);
+    }
+
+    /* ==========================================================================
+       12. INTERACTIVE DETAIL MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(9, 14, 26, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.2rem;
+    }
+
+    .modal-close:hover {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .modal-body p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    /* ==========================================================================
+       13. TOAST NOTIFICATION
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 300;
+      background: var(--text-primary);
+      color: var(--bg-body);
+      padding: 0.72rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       14. LIGHTWEIGHT SCROLL REVEAL
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       15. RESPONSIVE
+       ========================================================================== */
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+      }
+
+      .hero {
+        padding: 4.25rem 0 3.25rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.4fr 0.8fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .writings-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ==========================================================================
+       16. ATS-FRIENDLY PRINT / PDF (@media print)
+       ========================================================================== */
+    @media print {
+      * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10pt;
+        line-height: 1.42;
+      }
+
+      .navbar,
+      .mobile-nav,
+      .hero-actions,
+      .summary-card,
+      .status-badge,
+      .filter-bar,
+      .writing-footer,
+      .modal-backdrop,
+      .toast,
+      .footer {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .hero {
+        padding: 0 0 0.9rem 0 !important;
+        border-bottom: 2px solid #000000;
+        margin-bottom: 0.9rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .hero-title {
+        font-size: 18pt !important;
+        color: #000000 !important;
+      }
+
+      .hero-title span {
+        color: #000000 !important;
+      }
+
+      .hero-meta {
+        margin-bottom: 0 !important;
+        font-size: 9pt;
+        color: #111827 !important;
+      }
+
+      .hero-meta-item svg {
+        stroke: #000000 !important;
+      }
+
+      .section {
+        padding: 0.75rem 0 !important;
+        border-top: 1px solid #cbd5e1 !important;
+      }
+
+      .section-kicker {
+        display: none;
+      }
+
+      .section-title {
+        font-size: 12pt !important;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #000000 !important;
+      }
+
+      .section-header {
+        margin-bottom: 0.6rem !important;
+      }
+
+      .edu-card,
+      .skill-card,
+      .timeline-item,
+      .writing-card {
+        background: #ffffff !important;
+        border: 1px solid #d1d5db !important;
+        padding: 0.7rem !important;
+        break-inside: avoid;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 0.6rem !important;
+      }
+
+      .writings-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.6rem !important;
+      }
+
+      .timeline-item.hidden {
+        display: block !important;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .timeline {
+        border-left: 2px solid #9ca3af !important;
+      }
+
+      .timeline-item::before {
+        background: #000000 !important;
+        border-color: #ffffff !important;
+      }
+
+      .timeline-org,
+      .edu-degree,
+      .writing-badge,
+      .subsection-badge {
+        color: #000000 !important;
+        background: #f3f4f6 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#profile" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Pasha M. Nasution</span>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#profile" class="active">Profile</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#organizations">Organizations</a>
+        <a href="#committees">Committees</a>
+        <a href="#writings">Writings</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Dark or Light Theme" title="Toggle Theme">
+          <svg id="themeIcon" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="#profile" class="active">Profile</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#organizations">Organizations</a>
+      <a href="#committees">Committees</a>
+      <a href="#writings">Writings</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. PROFILE / HERO -->
+    <section id="profile" class="hero">
+      <div class="container hero-grid">
+        <div class="reveal visible">
+          <div class="status-badge">
+            <span class="status-pulse" aria-hidden="true"></span>
+            Available for Collaboration &amp; Campus Initiatives
+          </div>
+
+          <h1 class="hero-title">
+            Pasha Mahdavikia <span>Nasution</span>
+          </h1>
+          <p class="hero-role">Undergraduate Physics Student at IPB University | Copywriter, Event Organizer &amp; Digital Media Enthusiast</p>
+
+          <p class="hero-subtitle">
+            Undergraduate Physics student at IPB University (Cohort 62) with hands-on experience in copywriting, digital media, student organizations, and end-to-end event operations. Passionate about structured communication, collaborative teamwork, and creative execution.
+          </p>
+
+          <div class="hero-meta">
+            <span class="hero-meta-item">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Bogor, West Java, Indonesia
+            </span>
+            <span class="hero-meta-item">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              pashanasution2007@gmail.com
+            </span>
+            <span class="hero-meta-item">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              <a href="https://www.instagram.com/pashh_nstion/" target="_blank" rel="noopener noreferrer">@pashh_nstion ↗</a>
+            </span>
+          </div>
+
+          <div class="hero-actions">
+            <button id="printCvBtn" class="btn btn-primary" type="button">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+              Print / Save PDF
+            </button>
+            <button id="copyEmailBtn" class="btn btn-outline" type="button">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy Email
+            </button>
+            <a class="btn btn-outline" href="https://www.instagram.com/pashh_nstion/" target="_blank" rel="noopener noreferrer">
+              Instagram ↗
+            </a>
+          </div>
+        </div>
+
+        <aside class="summary-card reveal visible">
+          <div class="summary-header">
+            <div class="avatar-monogram" aria-hidden="true">PN</div>
+            <div>
+              <h2>Quick Snapshot</h2>
+              <p>B.Sc. Physics • Cohort 62 • IPB</p>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-num">4</div>
+              <div class="stat-label">Organizational Roles</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">9</div>
+              <div class="stat-label">Committee Experiences</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">4</div>
+              <div class="stat-label">Published Writings</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">2025+</div>
+              <div class="stat-label">IPB University</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. EDUCATION -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Academic Background</div>
+          <h2 class="section-title">Education</h2>
+        </div>
+
+        <article class="edu-card reveal">
+          <div class="edu-top">
+            <div>
+              <h3 class="edu-school">IPB University (Bogor, Indonesia)</h3>
+              <p class="edu-degree">Bachelor of Science in Physics — Cohort 62</p>
+            </div>
+            <span class="edu-period">2025 – Present</span>
+          </div>
+
+          <p class="course-label">Focus:</p>
+          <div class="tag-list">
+            <span class="tag">Core Physics Coursework</span>
+            <span class="tag">Analytical Problem-Solving</span>
+            <span class="tag">Python Programming</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS (Formal English, concise bullet points) -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Competencies</div>
+          <h2 class="section-title">Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            </div>
+            <h3>Communication &amp; Editorial</h3>
+            <ul class="skill-list">
+              <li>Copywriting &amp; Content Writing</li>
+              <li>Press Release Writing</li>
+              <li>Public Relations Communication</li>
+              <li>Editorial Coordination</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            </div>
+            <h3>Creative &amp; Digital Media</h3>
+            <ul class="skill-list">
+              <li>Publication &amp; Documentation (PDD)</li>
+              <li>Canva</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+            <h3>Event Management &amp; Operations</h3>
+            <ul class="skill-list">
+              <li>Event Planning &amp; Execution</li>
+              <li>Field Operations &amp; Logistics</li>
+              <li>Esports Tournament Officiating &amp; Refereeing</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ORGANIZATIONAL EXPERIENCE (Separated: University & High School) -->
+    <section id="organizations" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Track Record</div>
+          <h2 class="section-title">Organizational Experience</h2>
+          <p class="section-desc">Organized separately into university and high school leadership roles.</p>
+        </div>
+
+        <h3 class="subsection-heading reveal">
+          University <span class="subsection-badge">Undergraduate</span>
+        </h3>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-header">
+              <div>
+                <h4 class="timeline-role">Staff, Syiar Media Bureau (Copywriting Division)</h4>
+                <p class="timeline-org">BKIM IPB</p>
+              </div>
+              <span class="timeline-date">2025/2026</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Composed engaging captions for social media publications.</li>
+              <li>Drafted formal press releases for events hosted by BKIM IPB.</li>
+              <li>Authored original reflective articles published on social media.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-header">
+              <div>
+                <h4 class="timeline-role">Staff, Multimedia Division</h4>
+                <p class="timeline-org">IPB Esport</p>
+              </div>
+              <span class="timeline-date">2025/2026</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Created promotional tournament posters and visual assets for competitions.</li>
+              <li>Designed custom team jersey mockups.</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 class="subsection-heading reveal">
+          High School <span class="subsection-badge">Secondary School</span>
+        </h3>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-header">
+              <div>
+                <h4 class="timeline-role">Head of Language Division</h4>
+                <p class="timeline-org">Student Executive Board (BES) / OSIS</p>
+              </div>
+              <span class="timeline-date">2024/2025</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Led and coordinated language-focused programs and division initiatives.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-header">
+              <div>
+                <h4 class="timeline-role">Staff, Language Division</h4>
+                <p class="timeline-org">Student Executive Board (BES) / OSIS</p>
+              </div>
+              <span class="timeline-date">2023/2024</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Supported the execution of school language programs and student activities.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COMMITTEE EXPERIENCE (Sorted newest -> oldest + Filter by year) -->
+    <section id="committees" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Event &amp; Operations</div>
+          <h2 class="section-title">Committee Experience</h2>
+          <p class="section-desc">Listed chronologically from the most recent to earliest event.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter Committee Experience by Year">
+          <button class="filter-btn active" data-year="all" type="button">All (9)</button>
+          <button class="filter-btn" data-year="2026" type="button">2026 (8)</button>
+          <button class="filter-btn" data-year="2025" type="button">2025 (1)</button>
+        </div>
+
+        <div id="committeeTimeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- 6. PUBLISHED WRITING PORTFOLIO (Lightweight cards + modal) -->
+    <section id="writings" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Portfolio</div>
+          <h2 class="section-title">Published Writing Portfolio</h2>
+          <p class="section-desc">Click any card to view the full summary and open the original post on Instagram.</p>
+        </div>
+
+        <div id="writingsGrid" class="writings-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">Get In Touch</div>
+          <h2 class="section-title">Contact</h2>
+          <p class="section-desc">Open to collaborations, writing projects, and campus event initiatives.</p>
+        </div>
+
+        <div class="skills-grid reveal">
+          <article class="skill-card">
+            <h3>Email</h3>
+            <p class="timeline-desc" style="margin-bottom:0.75rem;">pashanasution2007@gmail.com</p>
+            <button id="contactCopyEmail" class="btn btn-outline" type="button">Copy Email</button>
+          </article>
+          <article class="skill-card">
+            <h3>Instagram</h3>
+            <p class="timeline-desc" style="margin-bottom:0.75rem;">@pashh_nstion</p>
+            <a class="btn btn-outline" href="https://www.instagram.com/pashh_nstion/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          </article>
+          <article class="skill-card">
+            <h3>Location</h3>
+            <p class="timeline-desc">Bogor, West Java, Indonesia</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="#profile">Profile</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#organizations">Organizations</a>
+        <a href="#committees">Committees</a>
+        <a href="#writings">Writings</a>
+        <a href="#contact">Contact</a>
+        <button id="footerCopyEmail" type="button">Copy Email</button>
+      </div>
+      <p>© 2026 Pasha Mahdavikia Nasution. Built with pure HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle" class="modal-title">Title</h3>
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close Detail Modal">×</button>
+      </div>
+      <div id="modalMeta" class="modal-meta"></div>
+      <div class="modal-body">
+        <p id="modalDesc"></p>
+        <div id="modalActions" class="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    Email copied to clipboard!
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const EMAIL_ADDRESS = "pashanasution2007@gmail.com";
+
+      /* ======================================================================
+         COMMITTEE DATA (Strictly sorted newest -> oldest)
+         ====================================================================== */
+      const COMMITTEES = [
+        {
+          title: 'Studium Generale PAI 63 (Odd Semester) — "Golden Hour of DIPTa"',
+          date: "December 5, 2026",
+          year: "2026",
+          role: "Staff, Field & Logistics Division (LapGos)",
+          detail: "Held at Graha Widya Wisuda, IPB University (07:30–12:00 WIB). Managed on-site logistics and venue readiness."
+        },
+        {
+          title: "IPB Esports x Taichan Kating — Offline MLBB Tournament",
+          date: "November 17–18 & 21, 2026",
+          year: "2026",
+          role: "Tournament Referee",
+          detail: "Offline Mobile Legends: Bang Bang tournament exclusively for IPB University students at Taichan Kating with a total prize pool of IDR 2,250,000. Enforced match rules and ensured fair play."
+        },
+        {
+          title: "Physics Thanksgiving Night (TGN) 2026",
+          date: "October 31, 2026",
+          year: "2026",
+          role: "Operations Staff",
+          detail: 'Community gathering themed "Different Generations, One Story" (Super Mario concept) held at RK. GKA FAPERTA (10:00 WIB–finish). Coordinated event operations and flow.'
+        },
+        {
+          title: "Physics Expo 2026",
+          date: "October 2–3, 2026",
+          year: "2026",
+          role: "Staff, Fundraising Division",
+          detail: "Annual HIMAFI IPB event series featuring workshops, a Robot Soccer competition, seminars/talk shows, Expoverse, and awarding ceremonies."
+        },
+        {
+          title: "Public Discussion — Rohis Vokasi BKIM IPB",
+          date: "August 31, 2026",
+          year: "2026",
+          role: "Event Committee Member",
+          detail: 'Online public discussion via Zoom (18:30 WIB–finish) themed "Gen Z Future Leaders: Protecting an Outstanding Generation from Non-Military Threats and the Social Impact of LGBTQ+."'
+        },
+        {
+          title: "Campus Gaming Ground (IPB Esport x EVOS Esport x Pop Mie)",
+          date: "August 29, 2026",
+          year: "2026",
+          role: "Runner",
+          detail: "Direct collaboration with EVOS Esport and Pop Mie at Toyib Hadiwijaya Auditorium, FAPERTA IPB (total prize pool IDR 5,000,000). Assisted with real-time on-site coordination."
+        },
+        {
+          title: "HWQ x RWQ IPB — Healing With Qur'an",
+          date: "May 31, 2026",
+          year: "2026",
+          role: "Staff, Publication, Decoration & Documentation (PDD)",
+          detail: 'Public study session themed "You, Me, and Unfinished Wounds (Inner Child & Tawakal)" at Kopi Tugoh Signature (2nd Floor), Bogor (08:00–11:00 WIB).'
+        },
+        {
+          title: "High School Campus Expo",
+          date: "January 14, 2026",
+          year: "2026",
+          role: "Vice Project Officer",
+          detail: "Assisted in leading preparation, inter-division coordination, and execution of the annual university introduction expo at high school."
+        },
+        {
+          title: "Honor of Kings Campus Series (KCS) Season 2 — IPB University",
+          date: "November 1, 2025",
+          year: "2025",
+          role: "Staff, Event Division",
+          detail: "Official Honor of Kings campus tournament featuring a total prize pool of IDR 2,000,000 and online playoff qualification slots."
+        }
+      ];
+
+      /* ======================================================================
+         PUBLISHED WRITING PORTFOLIO DATA
+         ====================================================================== */
+      const WRITINGS = [
+        {
+          title: "The Quiet Month That Secretly Shapes Your Ramadan",
+          originalTitle: "Bulan sepi yang diam-diam nentuin bulan ramadhan kamu",
+          summary: 'Frames the month of Sha\'ban as a quiet yet crucial "loading screen" to prepare the heart and faith, encouraging readers to gradually tune their spiritual frequency before Ramadan arrives.',
+          link: "https://www.instagram.com/p/DUDsDeukhr4/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+        },
+        {
+          title: "Learning Productivity from the Gen-Z of the Prophet's Era",
+          originalTitle: "Belajar produktivitas dari gen-z nya zaman nabi",
+          summary: "Highlights that productivity is not about being endlessly busy, but about having clear direction and sincere intention—inspired by earlier generations who viewed time as a trust, learning as worship, and consistency as more important than speed.",
+          link: "https://www.instagram.com/p/DUKsXi1EsT1/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+        },
+        {
+          title: "Two Names of Allah Often Spoken, Yet Often Overlooked",
+          originalTitle: "Dua nama Allah ini sering diucap tapi sering diabaikan",
+          summary: "Reflects on Ar-Rahman and Ar-Rahim—two names spoken before nearly every daily activity—inviting readers to pause and truly absorb the vastness of Divine mercy into their hearts.",
+          link: "https://www.instagram.com/p/DUvIs_Bkv45/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA=="
+        },
+        {
+          title: "When the Forests Burn, What Should We Reflect On as Muslims?",
+          originalTitle: "Ketika hutan terbakar, apa yang seharusnya kita renungkan sebagai muslim?",
+          summary: "Addresses forest fires as both a humanitarian test and a reminder from QS. Ar-Rum: 41 and QS. Al-A'raf: 56 that caring for the earth is a trust of faith, starting with self-evaluation, prayer, and small, tangible actions.",
+          link: "https://www.instagram.com/p/De9caEQGY-J/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+        }
+      ];
+
+      /* ======================================================================
+         1. RENDER COMMITTEES & YEAR FILTER
+         ====================================================================== */
+      const committeeTimeline = document.getElementById("committeeTimeline");
+      const committeeFragment = document.createDocumentFragment();
+
+      COMMITTEES.forEach((item) => {
+        const el = document.createElement("article");
+        el.className = "timeline-item reveal";
+        el.dataset.year = item.year;
+        el.innerHTML =
+          '<div class="timeline-header">' +
+            '<div>' +
+              '<h3 class="timeline-role">' + item.title + '</h3>' +
+              '<p class="timeline-org">' + item.role + '</p>' +
+            '</div>' +
+            '<span class="timeline-date">' + item.date + '</span>' +
+          '</div>' +
+          '<p class="timeline-desc">' + item.detail + '</p>';
+        committeeFragment.appendChild(el);
+      });
+      committeeTimeline.appendChild(committeeFragment);
+
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const year = btn.dataset.year;
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          committeeTimeline.querySelectorAll(".timeline-item").forEach((card) => {
+            const show = year === "all" || card.dataset.year === year;
+            card.classList.toggle("hidden", !show);
+            if (show) card.classList.add("visible");
+          });
+        });
+      });
+
+      /* ======================================================================
+         2. RENDER WRITING CARDS & DETAIL MODAL
+         ====================================================================== */
+      const writingsGrid = document.getElementById("writingsGrid");
+      const writingsFragment = document.createDocumentFragment();
+
+      WRITINGS.forEach((post) => {
+        const card = document.createElement("article");
+        card.className = "writing-card reveal";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", "View summary for: " + post.title);
+        card.innerHTML =
+          '<div>' +
+            '<div class="writing-meta">' +
+              '<span class="writing-badge">Published Writing</span>' +
+              '<span class="writing-platform">Instagram</span>' +
+            '</div>' +
+            '<h3 class="writing-title">' + post.title + '</h3>' +
+            '<p class="writing-excerpt">' + post.summary + '</p>' +
+          '</div>' +
+          '<div class="writing-footer">' +
+            '<span>Read Summary</span>' +
+            '<span aria-hidden="true">↗</span>' +
+          '</div>';
+
+        card.addEventListener("click", () => openWritingModal(post));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openWritingModal(post);
+          }
+        });
+        writingsFragment.appendChild(card);
+      });
+      writingsGrid.appendChild(writingsFragment);
+
+      const modal = document.getElementById("detailModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalMeta = document.getElementById("modalMeta");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalActions = document.getElementById("modalActions");
+      const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+      function openWritingModal(post) {
+        modalTitle.textContent = post.title;
+        modalMeta.innerHTML =
+          '<span class="writing-badge">Published Writing</span>' +
+          '<span class="edu-period">Instagram</span>';
+        modalDesc.innerHTML = post.summary +
+          '<br><br><em>Original title: ' + post.originalTitle + '</em>';
+        modalActions.innerHTML =
+          '<a class="btn btn-primary" href="' + post.link + '" target="_blank" rel="noopener noreferrer">' +
+            'Read on Instagram ↗' +
+          '</a>';
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        modalCloseBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      modalCloseBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+      });
+
+      /* ======================================================================
+         3. DARK / LIGHT MODE TOGGLE (localStorage)
+         ====================================================================== */
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const rootEl = document.documentElement;
+
+      function applyTheme(theme) {
+        rootEl.setAttribute("data-theme", theme);
+        localStorage.setItem("cv_theme", theme);
+        if (theme === "dark") {
+          themeIcon.innerHTML =
+            '<circle cx="12" cy="12" r="5"></circle>' +
+            '<line x1="12" y1="1" x2="12" y2="3"></line>' +
+            '<line x1="12" y1="21" x2="12" y2="23"></line>' +
+            '<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>' +
+            '<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>' +
+            '<line x1="1" y1="12" x2="3" y2="12"></line>' +
+            '<line x1="21" y1="12" x2="23" y2="12"></line>' +
+            '<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>' +
+            '<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+        } else {
+          themeIcon.innerHTML =
+            '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        }
+      }
+
+      const savedTheme = localStorage.getItem("cv_theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+      themeToggle.addEventListener("click", () => {
+        const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
+
+      /* ======================================================================
+         4. MOBILE MENU TOGGLE
+         ====================================================================== */
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileNav = document.getElementById("mobileNav");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        const isOpen = mobileNav.classList.toggle("open");
+        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      mobileNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileNav.classList.remove("open");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      /* ======================================================================
+         5. INTERSECTION OBSERVER (Reveal & Active Nav Highlight)
+         ====================================================================== */
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+
+        const sections = document.querySelectorAll("main section[id]");
+        const navAnchors = document.querySelectorAll(".nav-links a, .mobile-nav a");
+        const navObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute("id");
+                navAnchors.forEach((a) => {
+                  a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+                });
+              }
+            });
+          },
+          { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => navObserver.observe(sec));
+      } else {
+        revealEls.forEach((el) => el.classList.add("visible"));
+      }
+
+      /* ======================================================================
+         6. PRINT PDF & COPY EMAIL TOAST
+         ====================================================================== */
+      document.getElementById("printCvBtn").addEventListener("click", () => window.print());
+
+      const toast = document.getElementById("toast");
+      let toastTimer;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+
+      function copyEmail() {
+        const ta = document.createElement("textarea");
+        ta.value = EMAIL_ADDRESS;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Email copied to clipboard!");
+        } catch (err) {
+          showToast("Email: " + EMAIL_ADDRESS);
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("copyEmailBtn").addEventListener("click", copyEmail);
+      document.getElementById("contactCopyEmail").addEventListener("click", copyEmail);
+      document.getElementById("footerCopyEmail").addEventListener("click", copyEmail);
+    })();
+  </script>
+</body>
+</html>
